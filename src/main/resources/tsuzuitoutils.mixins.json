@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "net.tsuzuito.tsuzuitoutils.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+  ],
+  "client": [
+    "AvatarRendererMixin",
+    "FontMixin",
+    "HudMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "tsuzuitoutils",
+	"version": "${version}",
+	"name": "TsuzuitoUtils",
+	"description": "A small set of utilities",
+	"authors": [
+		"Tsuzuito"
+	],
+	"contact": {
+		"homepage": "https://github.com/Tsuzuito",
+		"sources": "https://github.com/Tsuzuito"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/tsuzuitoutils/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"net.tsuzuito.tsuzuitoutils.TsuzuitoUtils"
+		],
+		"client": [
+			"net.tsuzuito.tsuzuitoutils.TsuzuitoUtilsClient"
+		],
+		"modmenu": [
+			"net.tsuzuito.tsuzuitoutils.gui.screens.config.TsuzuitoUtilsModMenu"
+		]
+	},
+	"mixins": [
+		"tsuzuitoutils.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+
+		"yet_another_config_lib_v3": "*"
+	}
+}
