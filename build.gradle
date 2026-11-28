@@ -19,6 +19,19 @@ repositories {
 		name = 'TerraformersMC'
 		url = 'https://maven.terraformersmc.com/'
 	}
+
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
 }
 
 dependencies {
@@ -31,6 +44,8 @@ dependencies {
 
 	implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
 	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	compileOnly "maven.modrinth:NNAgCjsB:42iHT1ru"
 }
 
 processResources {
