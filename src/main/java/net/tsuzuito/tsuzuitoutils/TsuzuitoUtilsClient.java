@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
+import net.tsuzuito.tsuzuitoutils.commands.ModCommands;
 
 import java.util.UUID;
 
@@ -30,17 +31,15 @@ public class TsuzuitoUtilsClient implements ClientModInitializer {
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-
-            if (client.player == null || client.level == null) {
+            if(client.player == null || client.level == null){
                 return;
             }
-
-            while (spawnFakePlayerKey.consumeClick()) {
-
+            while(spawnFakePlayerKey.consumeClick()){
                 new SpawnFakePlayer(client);
-
             }
         });
+
+        ModCommands.register();
 
     }
 

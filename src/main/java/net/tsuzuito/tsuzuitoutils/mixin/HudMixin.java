@@ -26,15 +26,24 @@ public class HudMixin {
     @Shadow private Minecraft minecraft;
 
     @Inject(method = "extractTabList", at = @At("TAIL"))
-    private void setTabVisibleOnSinglePlayer(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci){
+    private void setTabVisibleOnSinglePlayer(
+            GuiGraphicsExtractor graphics,
+            DeltaTracker deltaTracker,
+            CallbackInfo ci
+    ) {
         Scoreboard scoreboard = this.minecraft.level.getScoreboard();
         Objective displayObjective = scoreboard.getDisplayObjective(DisplaySlot.LIST);
 
-        if(this.minecraft.options.keyPlayerList.isDown()){
+        boolean shouldForceRender = this.minecraft.isLocalServer()
+                        && this.minecraft.player.connection.getListedOnlinePlayers().size() <= 1
+                        && displayObjective == null;
+
+        if(shouldForceRender && this.minecraft.options.keyPlayerList.isDown()){
             this.tabList.setVisible(true);
+
             graphics.nextStratum();
+
             this.tabList.extractRenderState(graphics, graphics.guiWidth(), scoreboard, displayObjective);
         }
-
     }
 }

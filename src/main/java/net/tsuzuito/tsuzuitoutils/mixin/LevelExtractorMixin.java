@@ -15,21 +15,22 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+//Entity Culling compatibility
 @Mixin(value = LevelExtractor.class, priority = 1100)
 public abstract class LevelExtractorMixin {
 
     @Inject(method = "extractEntity", at = @At("HEAD"))
     private void tsuzuitoUtils$preventCulling(
             Entity entity, float partialTick, CallbackInfoReturnable<EntityRenderState> cir){
-        if(!(entity instanceof Player player)) return;
+        if(!(entity instanceof Player player)) { return; }
 
         Minecraft minecraft = Minecraft.getInstance();
-        if (player == minecraft.player) return;
+        if(player == minecraft.player) { return; }
 
         TsuzuitoUtilsConfig config = TsuzuitoUtilsConfig.getInstance();
 
-        if (!config.highlightedPlayersMainToggle) return;
-        if (!config.highlightedPlayers.contains(player.getGameProfile().name())) return;
+        if(!config.highlightedPlayersMainToggle) { return; }
+        if(!config.highlightedPlayers.contains(player.getGameProfile().name())) { return; }
 
         ((Cullable) entity).setTimeout();
     }
