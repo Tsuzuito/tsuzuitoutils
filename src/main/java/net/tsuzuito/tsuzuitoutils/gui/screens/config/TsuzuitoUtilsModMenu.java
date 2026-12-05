@@ -23,7 +23,7 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
     }
 
     @Environment(EnvType.CLIENT)
-    private static Screen buildMenu(Screen parent){
+    public static Screen buildMenu(Screen parent){
         return YetAnotherConfigLib.create(TsuzuitoUtilsConfig.HANDLER, TsuzuitoUtilsModMenu::menuBuilder).generateScreen(parent);
     }
 

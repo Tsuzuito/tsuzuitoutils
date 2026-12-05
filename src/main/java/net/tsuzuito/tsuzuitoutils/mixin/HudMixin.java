@@ -1,11 +1,9 @@
 package net.tsuzuito.tsuzuitoutils.mixin;
 
-
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
-
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 
 import net.minecraft.world.scores.DisplaySlot;
@@ -29,14 +27,13 @@ public class HudMixin {
     private void setTabVisibleOnSinglePlayer(
             GuiGraphicsExtractor graphics,
             DeltaTracker deltaTracker,
-            CallbackInfo ci
-    ) {
+            CallbackInfo ci) {
         Scoreboard scoreboard = this.minecraft.level.getScoreboard();
         Objective displayObjective = scoreboard.getDisplayObjective(DisplaySlot.LIST);
 
         boolean shouldForceRender = this.minecraft.isLocalServer()
-                        && this.minecraft.player.connection.getListedOnlinePlayers().size() <= 1
-                        && displayObjective == null;
+                && this.minecraft.player.connection.getListedOnlinePlayers().size() <= 1
+                && displayObjective == null;
 
         if(shouldForceRender && this.minecraft.options.keyPlayerList.isDown()){
             this.tabList.setVisible(true);

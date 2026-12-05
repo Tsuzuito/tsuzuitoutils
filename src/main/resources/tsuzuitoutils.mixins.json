@@ -7,8 +7,9 @@
   "client": [
     "AvatarRendererMixin",
     "FontMixin",
-    "HudMixin",
+
     "LevelExtractorMixin",
+    "PauseScreenMixin",
     "PlayerTabOverlayMixin"
   ],
   "injectors": {
