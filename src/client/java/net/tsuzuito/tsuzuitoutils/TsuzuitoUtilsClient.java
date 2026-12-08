@@ -10,16 +10,20 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.tsuzuito.tsuzuitoutils.commands.ModCommands;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
 
 public class TsuzuitoUtilsClient implements ClientModInitializer {
 
+    public static final String MOD_ID = "tsuzuitoutils";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
     private static KeyMapping spawnFakePlayerKey;
     private static boolean hotkeyWasHeld = false;
 
     private static int ticks = 0;
-
 
     @Override
     public void onInitializeClient() {
@@ -42,5 +46,7 @@ public class TsuzuitoUtilsClient implements ClientModInitializer {
         ModCommands.register();
 
     }
-
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }
