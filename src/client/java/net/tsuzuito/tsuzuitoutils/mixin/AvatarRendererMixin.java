@@ -25,14 +25,13 @@ public abstract class AvatarRendererMixin {
         TsuzuitoUtilsConfig config = TsuzuitoUtilsConfig.getInstance();
         if(!config.highlightedPlayersMainToggle){ return; }
 
-
         if(entity == Minecraft.getInstance().player){ return; }
         if(!config.highlightedPlayers.contains(player.getGameProfile().name())){ return; }
 
-        state.outlineColor = getArgbFromUuid(player.getUUID());
+        state.outlineColor = getARGBFromUUID(player.getUUID());
     }
 
-    private static int getArgbFromUuid(UUID uuid) {
+    private static int getARGBFromUUID(UUID uuid) {
         int baseColor = ARGB.color(255, uuid.hashCode());
         return ARGB.setBrightness(baseColor, 0.9F);
     }

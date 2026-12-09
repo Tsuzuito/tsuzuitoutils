@@ -24,6 +24,8 @@ public class TsuzuitoUtilsConfig {
         return HANDLER.instance();
     }
 
+    @SerialEntry public boolean kawaii = false;
+
     @SerialEntry public boolean highlightedPlayersMainToggle = false;
     @SerialEntry public boolean textReplacerMainToggle = false;
 

@@ -11,7 +11,7 @@
 		"homepage": "https://github.com/Tsuzuito",
 		"sources": "https://github.com/Tsuzuito"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/tsuzuitoutils/icon.png",
 	"environment": "client",
 	"entrypoints": {

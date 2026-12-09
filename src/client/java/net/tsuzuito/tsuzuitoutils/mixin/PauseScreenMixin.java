@@ -1,5 +1,6 @@
 package net.tsuzuito.tsuzuitoutils.mixin;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.layouts.FrameLayout;
@@ -8,6 +9,7 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.tsuzuito.tsuzuitoutils.config.TsuzuitoUtilsConfig;
 import net.tsuzuito.tsuzuitoutils.gui.screens.config.TsuzuitoUtilsModMenu;
+import net.tsuzuito.tsuzuitoutils.GifRenderer;
 
 @Mixin(PauseScreen.class)
 public abstract class PauseScreenMixin extends Screen {
@@ -24,7 +27,7 @@ public abstract class PauseScreenMixin extends Screen {
     }
 
     @Inject(method = "createPauseMenu", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/layouts/GridLayout;arrangeElements()V"))
-    private void addTestButton(CallbackInfo ci) {
+    private void FastConfigButtons(CallbackInfo ci) {
         LinearLayout buttonRow = LinearLayout.horizontal().spacing(4);
         TsuzuitoUtilsConfig config = TsuzuitoUtilsConfig.getInstance();
 
@@ -47,7 +50,6 @@ public abstract class PauseScreenMixin extends Screen {
             } else {
                 textReplacerToggleState = true;
             }
-
             config.textReplacerMainToggle = textReplacerToggleState;
         }, true).width(20).sprite(Identifier.fromNamespaceAndPath("tsuzuitoutils", "tsuzuitoutilsc-textreplacementbutton"), 16, 16).build();
 
@@ -69,5 +71,12 @@ public abstract class PauseScreenMixin extends Screen {
                 0.5F, 1.0F               // horizontalAlignment, verticalAlignment
         );
         buttonRow.visitWidgets(this::addRenderableWidget);
+    }
+
+    //Gif
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void renderGif(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci){
+        TsuzuitoUtilsConfig config1 = TsuzuitoUtilsConfig.getInstance();
+        if(config1.kawaii){ GifRenderer.render(graphics, this.width, this.height); }
     }
 }

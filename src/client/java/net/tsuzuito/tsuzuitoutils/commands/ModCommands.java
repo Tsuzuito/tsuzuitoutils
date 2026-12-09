@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.minecraft.network.chat.Component;
+
 import net.tsuzuito.tsuzuitoutils.config.TsuzuitoUtilsConfig;
 
 import java.util.ArrayList;

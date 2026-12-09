@@ -118,7 +118,6 @@ public abstract class FontMixin {
         return tsuzuitoUtils$replaceSequence(text);
     }
 
-
     @ModifyVariable(
             method = "prepare8xTextOutline(Lnet/minecraft/util/FormattedCharSequence;FFI)Lnet/minecraft/client/gui/Font$PreparedText;",
             at = @At("HEAD"),
@@ -127,7 +126,6 @@ public abstract class FontMixin {
     private FormattedCharSequence tsuzuitoUtils$prepareOutline(FormattedCharSequence text){
         return tsuzuitoUtils$replaceSequence(text);
     }
-
 
     @ModifyVariable(
             method = "width(Ljava/lang/String;)I",

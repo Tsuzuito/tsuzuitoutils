@@ -32,6 +32,16 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
                 .title(Component.literal("TsuzuitoUtils Settings"))
 
                 .category(ConfigCategory.createBuilder()
+                        .name(Component.literal("General"))
+
+                        .option(Option.<Boolean>createBuilder().name(Component.literal("Kawaii"))
+                                .description(OptionDescription.of(Component.literal("Kagami")))
+                                .binding(defaults.kawaii, () -> config.kawaii, val -> config.kawaii = val)
+                                .controller(TickBoxControllerBuilder::create)
+                                .build())
+                        .build())
+
+                .category(ConfigCategory.createBuilder()
                         .name(Component.literal("Highlight Players"))
 
                         //Main toggle button (boolean)
@@ -53,7 +63,7 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
                 .category(ConfigCategory.createBuilder()
                         .name(Component.literal("Text Replacer"))
 
-                        //Main toggle button (boolean)
+
                         .option(Option.<Boolean>createBuilder().name(Component.literal("Main Toggle"))
                                 .description(OptionDescription.of(Component.literal("bebebe")))
                                 .binding(defaults.textReplacerMainToggle, () -> config.textReplacerMainToggle, val -> config.textReplacerMainToggle = val)
@@ -67,7 +77,6 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
                                 .controller(StringControllerBuilder::create)
                                 .initial("Original=Replacement")
                                 .build())
-
                         .build());
     }
 }
