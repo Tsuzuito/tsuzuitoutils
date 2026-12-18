@@ -3,6 +3,16 @@ plugins {
 	id 'maven-publish'
 }
 
+version = project.mod_version
+
+base {
+	archivesName = "tsuzuitoutils"
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+	archiveVersion = "${project.mod_version}+mc${project.minecraft_version}.x"
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -58,12 +68,12 @@ dependencies {
 	compileOnly "maven.modrinth:NNAgCjsB:42iHT1ru"
 }
 
-processResources {
-	def version = project.version
-	inputs.property "version", version
+processClientResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version", project.minecraft_version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand inputs.properties
 	}
 }
 

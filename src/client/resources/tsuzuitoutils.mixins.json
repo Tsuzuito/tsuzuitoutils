@@ -3,11 +3,11 @@
   "package": "net.tsuzuito.tsuzuitoutils.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "TitleScreenMixin"
   ],
   "client": [
     "AvatarRendererMixin",
     "FontMixin",
-
     "LevelExtractorMixin",
     "PauseScreenMixin",
     "PlayerTabOverlayMixin"
