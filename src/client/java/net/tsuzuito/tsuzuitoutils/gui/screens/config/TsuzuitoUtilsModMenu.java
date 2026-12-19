@@ -4,6 +4,7 @@ import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 
@@ -38,6 +39,15 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
                                 .description(OptionDescription.of(Component.literal("Kagami")))
                                 .binding(defaults.kawaii, () -> config.kawaii, val -> config.kawaii = val)
                                 .controller(TickBoxControllerBuilder::create)
+                                .build())
+
+                        .option(Option.<Integer>createBuilder()
+                                .name(Component.literal("Snow Amount"))
+                                .description(OptionDescription.of(Component.literal("Amount of snow particles")))
+                                .binding(defaults.snowAmount, () -> config.snowAmount, val -> config.snowAmount = val)
+                                .controller(opt -> IntegerSliderControllerBuilder.create(opt)
+                                        .range(0, 100)
+                                        .step(1))
                                 .build())
                         .build())
 

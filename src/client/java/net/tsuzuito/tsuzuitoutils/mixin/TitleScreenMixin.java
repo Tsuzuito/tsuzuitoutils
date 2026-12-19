@@ -5,6 +5,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.tsuzuito.tsuzuitoutils.SnowParticles;
+import net.tsuzuito.tsuzuitoutils.config.TsuzuitoUtilsConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +20,7 @@ import java.util.Random;
 public class TitleScreenMixin {
 
     @Unique
-    private static final Identifier TEST_TEXTURE = Identifier.fromNamespaceAndPath("tsuzuitoutils", "textures/gui/test/sneg.png");
+    private TsuzuitoUtilsConfig config = TsuzuitoUtilsConfig.getInstance();
 
     @Unique
     private static final Identifier[] SNOW_TEXTURES = {
@@ -33,18 +34,15 @@ public class TitleScreenMixin {
     private static final Random RANDOM = new Random();
 
     @Unique
-    private int snowAmount = 30;
-
-    @Unique
-    private List<SnowParticles> test = new ArrayList<>();
+    private List<SnowParticles> snowParticles = new ArrayList<>();
 
     @Inject(method = "init", at = @At("TAIL"))
     private void initSnow(CallbackInfo ci) {
-        test.clear();
-        for (int i = 0; i < snowAmount; i++) {
+        snowParticles.clear();
+        for(int i = 0; i < config.snowAmount; i++){
             Identifier texture = SNOW_TEXTURES[RANDOM.nextInt(SNOW_TEXTURES.length)];
             //graphics.blit(renderPipeline, textureIdentifier, x, y, textureStartX, textureStartY, renderWidth, renderHeight, textureWidth, textureHeight)
-            test.add(new SnowParticles(RenderPipelines.GUI_TEXTURED, texture, 0, -50, 0, 0, 9, 9, 3, 3));
+            snowParticles.add(new SnowParticles(RenderPipelines.GUI_TEXTURED, texture, 0, -50, 0, 0, 9, 9, 3, 3));
         }
     }
 
@@ -53,14 +51,14 @@ public class TitleScreenMixin {
             target = "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V",
             shift = At.Shift.AFTER))
     private void renderMyTexture(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci){
-        for (SnowParticles particle : test) {
+        for (SnowParticles particle : snowParticles) {
             particle.render(graphics);
         }
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void addTickCount(CallbackInfo ci){
-        for (SnowParticles particle : test) {
+        for (SnowParticles particle : snowParticles) {
             particle.tick();
         }
     }

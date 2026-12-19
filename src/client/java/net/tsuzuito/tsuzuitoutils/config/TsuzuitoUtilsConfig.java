@@ -24,13 +24,16 @@ public class TsuzuitoUtilsConfig {
         return HANDLER.instance();
     }
 
+    //Global
     @SerialEntry public boolean kawaii = false;
+    @SerialEntry public int snowAmount = 30;
 
+    //Player Highlighter
     @SerialEntry public boolean highlightedPlayersMainToggle = false;
-    @SerialEntry public boolean textReplacerMainToggle = false;
-
     @SerialEntry public List<String> highlightedPlayers = new ArrayList<>();
 
+    //TextReplacer
+    @SerialEntry public boolean textReplacerMainToggle = false;
     @SerialEntry public List<String> textReplacementRules = new ArrayList<>();
 
     static{

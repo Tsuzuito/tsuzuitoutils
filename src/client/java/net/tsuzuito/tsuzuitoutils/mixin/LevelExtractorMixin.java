@@ -1,4 +1,3 @@
-
 package net.tsuzuito.tsuzuitoutils.mixin;
 
 import dev.tr7zw.entityculling.access.Cullable;
@@ -20,15 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LevelExtractorMixin {
 
     @Inject(method = "isEntityVisible", at = @At("HEAD"))
-    private void tsuzuitoUtils$preventCulling(
-            Entity entity,
-            Frustum frustum,
-            double camX,
-            double camY,
-            double camZ,
-            float partialTicks,
-            long chunkFadeDuration,
-            CallbackInfoReturnable<Boolean> cir) {
+    private void tsuzuitoUtils$preventCulling(Entity entity, Frustum frustum, double camX, double camY, double camZ, float partialTicks, long chunkFadeDuration, CallbackInfoReturnable<Boolean> cir){
         if(!FabricLoader.getInstance().isModLoaded("entityculling")) { return; }
 
         if(!(entity instanceof Player player)){ return; }
