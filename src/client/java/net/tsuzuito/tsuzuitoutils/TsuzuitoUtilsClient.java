@@ -22,6 +22,7 @@ public class TsuzuitoUtilsClient implements ClientModInitializer {
         });
         ModCommands.register();
     }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }

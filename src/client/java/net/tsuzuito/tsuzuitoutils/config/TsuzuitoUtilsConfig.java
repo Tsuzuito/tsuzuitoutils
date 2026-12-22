@@ -26,7 +26,6 @@ public class TsuzuitoUtilsConfig {
 
     //Global
     @SerialEntry public boolean kawaii = false;
-    @SerialEntry public int snowAmount = 30;
 
     //Player Highlighter
     @SerialEntry public boolean highlightedPlayersMainToggle = false;

@@ -40,15 +40,6 @@ public class TsuzuitoUtilsModMenu implements ModMenuApi {
                                 .binding(defaults.kawaii, () -> config.kawaii, val -> config.kawaii = val)
                                 .controller(TickBoxControllerBuilder::create)
                                 .build())
-
-                        .option(Option.<Integer>createBuilder()
-                                .name(Component.literal("Snow Amount"))
-                                .description(OptionDescription.of(Component.literal("Amount of snow particles")))
-                                .binding(defaults.snowAmount, () -> config.snowAmount, val -> config.snowAmount = val)
-                                .controller(opt -> IntegerSliderControllerBuilder.create(opt)
-                                        .range(0, 100)
-                                        .step(1))
-                                .build())
                         .build())
 
                 .category(ConfigCategory.createBuilder()
